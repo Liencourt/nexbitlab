@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexbitlab"
+version = "0.1.0"
+description = "Nexbit Labs — Discovery Engine"
+readme = "README.md"
+requires-python = "==3.12.*"
+# Impede envio acidental ao PyPI enquanto o licenciamento não for definido.
+classifiers = ["Private :: Do Not Upload"]
+dependencies = ["pydantic>=2,<3"]
+
+[project.optional-dependencies]
+dev = ["mypy", "pytest", "ruff"]
+
+[project.scripts]
+nexbitlab = "nexbitlab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-config", "--strict-markers"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+# extend-exclude soma às exclusões padrão, que incluem .venv mas não build.
+extend-exclude = ["*.md", "build"]
+
+[tool.mypy]
+strict = true
